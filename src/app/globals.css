@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/* ============================================================
+   VICTORIA & JORDAN — DESIGN SYSTEM
+   Palette inspirée d'un mariage de luxe à Kinshasa :
+   tons ivoire / champagne, accents or et rose poudré,
+   verdure sauge. Le motif "wax" (tissu pagne) sert de
+   signature graphique discrète tout au long du site.
+   ============================================================ */
+
+:root {
+  /* --- Neutres & fonds --- */
+  --color-blanc: #ffffff;
+  --color-ivoire: #fbf7f0;
+  --color-champagne: #f0e4d3;
+  --color-beige: #e8dcc8;
+
+  /* --- Accents --- */
+  --color-rose-poudre: #e8c7c4;
+  --color-rose-poudre-deep: #d1a3a0;
+  --color-vert-sauge: #a8b5a0;
+  --color-vert-sauge-deep: #7c8c74;
+  --color-or: #c9a44c;
+  --color-or-clair: #e4c988;
+  --color-or-fonce: #9c7a3c;
+
+  /* --- Texte --- */
+  --color-encre: #2f2a24;
+  --color-encre-douce: #5c5347;
+
+  --background: var(--color-ivoire);
+  --foreground: var(--color-encre);
+}
+
+@theme inline {
+  --color-blanc: var(--color-blanc);
+  --color-ivoire: var(--color-ivoire);
+  --color-champagne: var(--color-champagne);
+  --color-beige: var(--color-beige);
+  --color-rose-poudre: var(--color-rose-poudre);
+  --color-rose-poudre-deep: var(--color-rose-poudre-deep);
+  --color-vert-sauge: var(--color-vert-sauge);
+  --color-vert-sauge-deep: var(--color-vert-sauge-deep);
+  --color-or: var(--color-or);
+  --color-or-clair: var(--color-or-clair);
+  --color-or-fonce: var(--color-or-fonce);
+  --color-encre: var(--color-encre);
+  --color-encre-douce: var(--color-encre-douce);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-serif-romantic: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-up: fade-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-poppins);
+  overflow-x: hidden;
+}
+
+/* Curseur de sélection doré */
+::selection {
+  background: var(--color-or-clair);
+  color: var(--color-encre);
+}
+
+/* Scrollbar fine et discrète */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ivoire);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-or);
+  border-radius: 999px;
+}
+
+/* Utilitaires "signature" réutilisables dans toutes les sections */
+.text-gradient-or {
+  background: linear-gradient(
+    90deg,
+    var(--color-or-fonce) 0%,
+    var(--color-or-clair) 50%,
+    var(--color-or-fonce) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eyebrow {
+  font-family: var(--font-poppins);
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-or-fonce);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(201, 164, 76, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* ============================================================
+   EFFET PÉTALES DE ROSES — ANIMATION MARIAGE
+   ============================================================ */
+
+.petal {
+  width: 12px;
+  height: 18px;
+  background: var(--color-rose-poudre);
+  border-radius: 100% 0 100% 0;
+  opacity: 0.75;
+  transform: rotate(45deg);
+  animation: petal-fall linear infinite;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translateY(50vh) translateX(40px) rotate(180deg);
+  }
+
+  100% {
+    transform: translateY(110vh) translateX(-40px) rotate(360deg);
+    opacity: 0;
+  }
+}
